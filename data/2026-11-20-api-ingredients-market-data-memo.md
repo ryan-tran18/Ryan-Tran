@@ -32,18 +32,21 @@ executable dealing quote. Both interest rates are
 market proxies rather than company-specific borrowing
 or deposit rates.
 
-
 ## 2. Interest Rate Selection
 
-**USD Interest Rate (`R_USD`):**
+**USD Interest Rate (R_USD):**
 
-I selected the 1-year U.S. Treasury Constant Maturity yield of 4.62%, obtained from FRED. This rate represents the annualized yield on a 1-year U.S. government security and serves as a USD market-reference proxy.
+The USD interest rate of 4.62% was obtained from the U.S. Treasury 1-Year Constant Maturity series (FRED DGS1), with an observation date of November 18, 2026. This rate serves as a market proxy for the USD investment rate used in the money-market hedge and does not represent an actual company-specific deposit rate.
 
-**EUR Interest Rate (`R_FC`):**
+**EUR Interest Rate (R_FC):**
 
-I selected the 1-year euro-area AAA government bond par yield of 3.0024%, obtained from ECB data. This rate represents the annualized yield on highly rated euro-area government bonds and serves as a EUR market-reference proxy.
+The EUR interest rate of 3.00% was obtained from the ECB euro-area AAA 1-Year government bond yield, with an observation date of November 19, 2026. This rate serves as a market proxy for the EUR borrowing rate used in the money-market hedge and does not represent an actual company-specific borrowing rate.
 
-Both rates are used as market benchmarks for the covered interest parity calculation. They are not confirmed company-specific borrowing or deposit rates offered to API Ingredients.
+**Limitations:**
+
+Both interest rates are annualized market proxies. Since the exposure has a maturity of 91 days, using one-year government bond yields introduces a maturity mismatch. Additionally, the market inputs have different observation dates, which may contribute to differences between the covered interest parity calculation and the assigned bank forward quote.
+
+The interest rates, sources, and observation dates are consistent with the Inputs and Cover worksheets of model_stage4_updated.xlsx.
 
 ## 3. Covered Interest Parity Calculation
 
