@@ -90,11 +90,51 @@ is used solely as a comparison benchmark.
 
 ## 5. Workbook Population and Validation
 
-The live market inputs were entered into the workbook's named-range input cells.
 
-The sensitivity table and chart were recalculated using the refreshed spot rate.
+### FX Hedging Lab Comparison
 
-The workbook's forward and money-market hedge outputs were compared against the FX Hedging Lab. Any differences and corrections are documented below.
+The FX Hedging Lab was run using the same Scenario 19 inputs as model_stage4_updated.xlsx, including the updated spot rate of 1.0990, USD interest rate of 4.62%, EUR interest rate of 3.00%, and assigned bank forward rate of 1.1653.
+
+| Calculation | FX Hedging Lab | Excel Workbook | Difference (Lab - Excel) |
+|---|---:|---:|---:|
+| Forward hedge | $9,555,460 | $9,555,460.00 | $0.00 |
+| Money Market Step 1: Borrow EUR | €8,138,285 | €8,138,284.67 | €0.33 |
+| Money Market Step 2: Convert at spot | $8,943,975 | $8,943,974.86 | $0.14 |
+| Money Market Step 3: Invest in USD | $9,048,426 | $9,048,425.58 | $0.42 |
+| Put option at base spot | $8,891,260 | $8,889,852.29 | $1,407.71 |
+
+### Explanation of Differences
+
+The forward hedge results match exactly. All three money-market hedge steps also reconcile, with minor differences attributable to the FX Hedging Lab rounding its results to whole currency units.
+
+The put option hedge differs by $1,407.71 because the Lab subtracts the initial option premium of $120,540, whereas the Excel workbook carries the premium forward to maturity using the USD interest rate. This results in a future premium cost of $121,947.71 in Excel. The difference is therefore attributable to the treatment of the option premium rather than a computational error.
+
+### Interest Rate Parity Cross-Check
+
+| Calculation | FX Hedging Lab | Excel Workbook |
+|---|---:|---:|
+| CIP-implied forward | 1.1035 | 1.103466534 |
+| Assigned bank forward | 1.1653 | 1.1653 |
+| USD parity gap | -$507,034 | -$507,034.42 |
+| Parity check | FAIL | FAIL |
+
+Both the FX Hedging Lab and Excel workbook identify the same interest rate parity discrepancy. This may be attributable to differences in observation dates, interest rate maturities, and the use of market-reference proxies.
+
+The parity failure remains documented as a validation exception. The assigned bank forward rate of 1.1653 is retained as instructed.
+
+### Sensitivity Analysis
+
+The FX Hedging Lab evaluates eleven settlement exchange rate scenarios ranging from -5% to +5% of the initial spot rate.
+
+The forward hedge provides the highest USD proceeds across all eleven scenarios, generating fixed proceeds of $9,555,460 regardless of the settlement exchange rate.
+
+The put option provides downside protection while retaining upside participation, less the option premium. However, it does not outperform the assigned forward hedge within the tested sensitivity range.
+
+### Lab Reference
+
+FX Hedging Lab:
+https://adamwstauffer.github.io/ai-lms/fxlab.html
+
 
 ## Validation results:
 
