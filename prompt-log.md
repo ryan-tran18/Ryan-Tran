@@ -53,3 +53,47 @@ All market data, assumptions, calculations, and AI-generated analysis were revie
 - Added the 11-row formula-driven sensitivity table and chart.
 - Added visible validation checks and a data provenance note.
 - Audit found the forward parity check fails with current provisional spot and interest-rate inputs. The workbook flags this issue for Stage 4 market-data reconciliation rather than changing the inputs to manufacture a pass.
+
+
+---
+
+## Stage 5 — Independent LLM Execution
+
+**Date:** 2026-12-04
+
+**Tool:** ChatGPT and Claude
+
+**Scenario:** 19 — API Ingredients
+
+### Purpose
+
+To independently reproduce the FX hedging analysis using only the Stage 2 Technical Specification and Stage 4 Market Data Memo in a fresh AI conversation without access to the Excel workbook or previous project conversations.
+
+### Prompt Used
+
+Using only the following two documents, independently perform the complete FX hedging analysis and recommend a hedging strategy for the company.
+
+Stage 2 Technical Specification:
+https://github.com/ryan-tran18/Ryan-Tran/blob/main/capabilities/fx-hedging/spec.md
+
+Stage 4 Market Data Memo:
+https://github.com/ryan-tran18/Ryan-Tran/blob/main/data/2026-11-20-api-ingredients-market-data-memo.md
+
+Calculate all hedge outcomes, show your calculations, perform the sensitivity analysis, and provide a recommendation supported by your results. Identify any assumptions, ambiguities, or limitations encountered in the provided documents.
+
+### Documents Provided
+
+- [Stage 2 Technical Specification](capabilities/fx-hedging/spec.md)
+- [Stage 4 Market Data Memo](data/2026-11-20-api-ingredients-market-data-memo.md)
+
+### AI Output
+
+The LLM independently calculated the forward hedge, money-market hedge, put option, call option comparison, unhedged proceeds, covered interest parity, and sensitivity analysis. It also provided a conditional hedge recommendation and identified assumptions and limitations.
+
+[Full Independent LLM Response](analysis/2026-12-04-api-ingredients-llm-response.md)
+
+### Human Review and Next Steps
+
+The original LLM response was preserved, with only Markdown formatting changes for readability.
+
+The next step is to compare the LLM's calculations against the Excel workbook, independently verify selected calculations by hand, investigate discrepancies, and evaluate the effectiveness of the technical specification.
